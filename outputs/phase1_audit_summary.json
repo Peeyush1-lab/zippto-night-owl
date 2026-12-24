@@ -1,0 +1,16 @@
+{
+  "raw_order_rows": 340249,
+  "utc_timestamp_rows": 102224,
+  "exact_duplicate_rows": 1133,
+  "raw_city_values_with_trailing_whitespace": 20665,
+  "surplus_rows_from_repeated_order_id": 3702,
+  "distinct_repeated_order_ids": 3702,
+  "repeated_id_groups_with_consistent_ist_timestamp": 3702,
+  "raw_test_order_rows": 917,
+  "test_orders_after_deduplication": 900,
+  "delivered_after_deduplication_before_test_filter": 317851,
+  "clean_delivered_orders": 316981,
+  "refund_rows_after_deduplication": 10005,
+  "cancelled_rows_after_deduplication": 8691,
+  "city_labels_unmapped": []
+}

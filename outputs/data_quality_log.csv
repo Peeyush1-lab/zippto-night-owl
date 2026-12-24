@@ -1,0 +1,13 @@
+issue_or_metric,rows_or_count,treatment,fix_or_definition
+Raw order rows,340249,Baseline,No change; source rows loaded as supplied
+Rows stamped in UTC,102224,Timestamp normalization,Convert trailing-Z timestamps from UTC to Asia/Kolkata; naive app timestamps are treated as IST
+Exact duplicate rows,1133,Duplicate audit,Subset of repeated order_id rows; one event retained per order_id
+Surplus rows from repeated order_id,3702,De-duplication,Retain one row per order_id after verifying normalized timestamps match
+Raw city values with trailing whitespace,20665,City standardization,"Trim whitespace, normalize case and map aliases to four canonical cities"
+Distinct order_id values repeated,3702,De-duplication,Repeated IDs represent duplicate event records
+Test-order rows before de-duplication,917,Test-order exclusion,Exclude test orders from delivered-order analysis
+Test orders after de-duplication,900,Test-order exclusion,Exclude test orders from delivered-order analysis
+Refund rows after de-duplication,10005,Refund treatment,Retain negative-GMV refund events for refund calculations; exclude from delivered-order denominator
+Cancelled rows after de-duplication,8691,Status filtering,Exclude from delivered-order analysis
+"Delivered rows after de-duplication, before test exclusion",317851,Status filtering,Delivered status only
+Clean delivered orders,316981,Final analysis population,"Delivered status, unique order_id, non-test, canonical city and IST timestamp"

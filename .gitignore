@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Raw source data
+data/raw/*
+!data/raw/.gitkeep
+
+# Local environment and secrets
+.env
+.DS_Store
