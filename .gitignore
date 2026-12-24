@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 .env
+!data/raw/.gitkeep
+.gitignore
 
 data/raw/*
 !data/raw/.gitkeep
