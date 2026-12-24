@@ -1,13 +1,14 @@
-# Python
-__pycache__/
-*.py[cod]
 .venv/
-.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.env
 
-# Raw source data
 data/raw/*
 !data/raw/.gitkeep
 
-# Local environment and secrets
-.env
-.DS_Store
+data/processed/*
+!data/processed/.gitkeep
+
+# Exclude row-level outputs
+outputs/delivered_orders_since_launch.csv
+outputs/store_night_cost_allocation.csv

@@ -1,0 +1,19 @@
+{
+    "raw_order_rows": 340249,
+    "exact_duplicate_rows": 2155,
+    "repeated_order_id_surplus_rows": 3702,
+    "distinct_repeated_order_ids": 3702,
+    "duplicate_conflict_ids": 0,
+    "rows_after_deduplication": 335647,
+    "test_orders_removed": 900,
+    "clean_delivered_orders_since_launch": 173726,
+    "night_orders_since_launch": 29343,
+    "day_orders_since_launch": 144383,
+    "night_enabled_stores": 16,
+    "store_nights_in_cost_grid": 896,
+    "zero_order_store_nights": 0,
+    "total_fixed_night_store_cost_inr": 2060800.0,
+    "zero_order_store_night_cost_inr": 0.0,
+    "allocated_night_store_cost_inr": 2060800.0,
+    "day_order_night_store_cost_inr": 0.0
+}
