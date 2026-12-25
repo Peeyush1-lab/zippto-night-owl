@@ -1,0 +1,13 @@
+question,business_question,answer,unit,methodology
+Q1,How many clean delivered orders were there across all 16 weeks?,316981,orders,"Delivered orders after exact duplicate removal, order ID deduplication and test-order exclusion."
+Q2,What was net GMV by city since launch?,See net_gmv_by_city.csv,INR,Delivered GMV plus signed refunds linked to original delivered orders since launch.
+Q3,What share of orders since launch were night orders?,16.89,%,Delivered orders from 00:00 to 03:59 IST divided by all delivered orders since launch.
+Q4,What was AOV for night versus day orders?,Day: Rs 575.30; Night: Rs 475.08,INR/order,GMV divided by delivered order count.
+Q5,What was on-time delivery percentage for night versus day?,See on_time_by_period.csv,%,Delivered orders with delivered minutes less than or equal to promised minutes.
+Q6,What was contribution margin per order for night versus day?,Day: Rs 97.17; Night: Rs -21.52,INR/order,"Phase 2 contribution margin after discounts, rider cost, packaging and allocated store costs."
+Q7,Which city had the most negative contribution margin per night order?,Hyderabad: Rs -52.14,INR/night order,City with the lowest Phase 2 night contribution margin per order.
+Q8,What was the night repeat customer rate?,85.72,%,Customers with at least two distinct delivered night orders divided by customers with at least one delivered night order.
+Q9,What was refunded GMV as a percentage of delivered GMV for night versus day?,See refund_rate_by_period.csv,%,"Absolute refund GMV linked to original delivered orders divided by delivered GMV, classified by original order period."
+Q10,How many duplicate order rows were removed?,3702,rows,"Total duplicate surplus rows removed: 2,155 exact duplicate rows plus 1,547 repeated-order-ID surplus rows."
+Q11,How many raw rows had UTC timestamps?,102224,rows,Raw created_at values explicitly ending in Z or +00:00.
+Q12,How many night orders per assigned user did free delivery generate versus control?,See experiment_results.csv,night orders/assigned user,Eligible delivered night orders after assignment divided by assigned users. Assignment dates interpreted as midnight IST.

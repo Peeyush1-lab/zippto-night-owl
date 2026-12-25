@@ -145,9 +145,7 @@ orders["created_at_ist"] = pd.Series(
 if orders["created_at_ist"].isna().any():
     bad_count = int(orders["created_at_ist"].isna().sum())
 
-    raise ValueError(
-        f"{bad_count:,} orders have invalid or missing timestamps."
-    )
+    raise ValueError(f"{bad_count:,} orders have invalid or missing timestamps.")
 
 raw_row_count = len(orders)
 
@@ -322,12 +320,7 @@ if missing_financial.any():
 # Delivery-time fields are allowed to be missing at this stage.
 # They will be audited separately for delivered orders.
 print("\nMissing delivery-time values:")
-print(
-    orders[
-        ["promised_minutes", "delivered_minutes"]
-    ].isna().sum()
-)
-
+print(orders[["promised_minutes", "delivered_minutes"]].isna().sum())
 
 
 def to_bool(value):
@@ -594,13 +587,9 @@ since_launch["contribution_before_zero_order_cost"] = (
     - since_launch["store_cost_per_order"]
 )
 
-fixed_cost_by_city = (
-    store_nights
-    .groupby("city", as_index=False)
-    .agg(
-        total_fixed_store_cost=("fixed_store_cost", "sum"),
-        zero_order_store_cost=("unallocated_zero_order_cost", "sum"),
-    )
+fixed_cost_by_city = store_nights.groupby("city", as_index=False).agg(
+    total_fixed_store_cost=("fixed_store_cost", "sum"),
+    zero_order_store_cost=("unallocated_zero_order_cost", "sum"),
 )
 
 # Order-level contribution already includes the store-cost
@@ -609,9 +598,9 @@ fixed_cost_by_city = (
 # Therefore, only fixed costs from zero-order store-nights
 # should be deducted again.
 
-fixed_cost_by_city["additional_fixed_cost_to_subtract"] = (
-    fixed_cost_by_city["zero_order_store_cost"]
-)
+fixed_cost_by_city["additional_fixed_cost_to_subtract"] = fixed_cost_by_city[
+    "zero_order_store_cost"
+]
 
 city_hour = since_launch.groupby(
     ["city", "hour_band", "period"],
@@ -816,7 +805,8 @@ summary = {
     "repeated_order_id_surplus_rows": int(repeated_order_rows),
     "distinct_repeated_order_ids": int(repeated_order_ids),
     "duplicate_conflict_ids": int(len(conflict_report)),
-    "rows_after_deduplication": int(len(orders)),
+    "rows_after_deduplication_before_test_filter": int(orders_before_test_filter),
+    "rows_after_test_filter": int(len(orders)),
     "test_orders_removed": int(test_orders_removed),
     "clean_delivered_orders_since_launch": int(since_launch["order_id"].nunique()),
     "night_orders_since_launch": int(night_orders["order_id"].nunique()),
