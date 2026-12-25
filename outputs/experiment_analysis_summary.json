@@ -1,0 +1,28 @@
+{
+  "raw_order_rows": 340249,
+  "exact_duplicate_rows_removed": 1133,
+  "repeated_order_id_surplus_rows_before_source_preference": 2569,
+  "assigned_customers": 42000,
+  "assignment_group_counts": {
+    "free_delivery": 21098,
+    "control": 20902
+  },
+  "qualifying_delivered_night_orders": 29343,
+  "free_delivery_night_orders_per_assigned_user": 0.74670584889563,
+  "control_night_orders_per_assigned_user": 0.6501291742416994,
+  "relative_lift_percent": 14.854997818945147,
+  "order_count_p_value": 1.6609750493178342e-10,
+  "order_count_ci_95": [
+    0.06696001601422703,
+    0.12619333329363416
+  ],
+  "order_count_significant_at_5pct": true,
+  "variable_contribution_difference_per_assigned_user_inr": -12.47738668190679,
+  "variable_contribution_p_value": 5.502783936402812e-48,
+  "variable_contribution_ci_95_inr": [
+    -14.15544819264367,
+    -10.79932517116991
+  ],
+  "fixed_store_cost_treatment": "Excluded from between-group per-customer comparison because it is a shared fixed cost. Additional capacity or step-fixed costs from expansion are not estimated.",
+  "assignment_timestamp_limitation": "Assignment file has date-only timestamps; interpreted as midnight IST. If assignment occurred later in the day, within-day exposure cannot be isolated."
+}
