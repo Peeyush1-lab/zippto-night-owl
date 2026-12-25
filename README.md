@@ -74,6 +74,56 @@ The unit economics analysis evaluates:
 
 The analysis uses the competition's supplied cost assumptions.
 
+## Phase 4: Experiment Statistical Analysis
+
+### Objective
+Evaluate whether free delivery increases midnight–4 AM order demand and whether the additional demand improves variable contribution.
+
+### Experiment Design
+- Total assigned customers: 42,000
+- Control group: 20,902
+- Free-delivery group: 21,098
+- Analysis unit: Customer
+- Outcome: Delivered night orders per assigned customer
+- Statistical method: Welch's two-sample t-test with 95% confidence intervals.
+
+### Key Findings
+
+| Metric | Control | Free Delivery |
+|---|---:|---:|
+| Night orders | 13,589 | 15,754 |
+| Orders per assigned customer | 0.6501 | 0.7467 |
+| Delivery fee per order | ₹25.00 | ₹0.00 |
+| Variable contribution per order | ₹61.99 | ₹37.26 |
+| Variable contribution per assigned customer | ₹40.30 | ₹27.82 |
+
+### Statistical Results
+
+**Night-order volume**
+- Relative lift: +14.85%
+- Mean difference: +0.09658 orders per assigned customer
+- 95% confidence interval: [0.06696, 0.12619]
+- p-value: 1.66 × 10⁻¹⁰
+
+**Variable contribution**
+- Mean difference: −₹12.48 per assigned customer
+- 95% confidence interval: [−₹14.16, −₹10.80]
+- p-value: 5.50 × 10⁻⁴⁸
+
+Both results are statistically significant at the 5% level.
+
+### Business Recommendation
+
+Free delivery significantly increases night-order demand but reduces variable contribution per assigned customer.
+
+A blanket free-delivery rollout is therefore not recommended. Zippto should test targeted promotions and minimum basket thresholds before considering expansion.
+
+### Methodology Limitations
+- Assignment timestamps contain dates but no time component; dates were interpreted as midnight IST.
+- Variable contribution excludes shared fixed night-store costs.
+- Additional capacity and expansion costs are not estimated.
+- Results measure the observed experiment period and should not automatically be extrapolated to future periods.
+
 ## Setup and Execution
 
 ### 1. Obtain the dataset
