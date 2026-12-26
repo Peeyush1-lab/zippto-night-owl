@@ -36,7 +36,7 @@ The dataset covers 16 weeks. Night service launched on **28 September 2026**; th
 - [x] Phase 5: Interactive Streamlit dashboard implementation
 - [x] Phase 6: Final analytical report and CFO memo
 
-All six project phases have been implemented and the final reports are included in the repository. Final browser acceptance testing, clean-environment verification and competition submission remain to be confirmed.
+All six project phases have been implemented, and the final reports are included in the repository. All five dashboard pages were confirmed to load from a fresh clone with a new Python environment on Windows, using the committed aggregate outputs. Competition submission remains pending.
 
 ## Repository structure
 
@@ -304,7 +304,8 @@ The report uses the canonical Phase 2 unit economics for city/hour-band comparis
 
 - [x] Capture and add dashboard previews to the repository.
 - [x] Verify full-page screenshot coverage.
-- [ ] Complete final browser acceptance testing and a clean-environment installation check.
+- [x] Complete dashboard browser testing and a clean-environment installation check (Windows, Python 3.14.4; all five pages loaded from a fresh clone).
+- Full raw-data pipeline reproduction from the fresh clone was not tested; it requires the separately supplied dataset.
 - [ ] Verify the competition submission requirements and submit the project.
 
 ---
