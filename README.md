@@ -34,9 +34,9 @@ The dataset covers 16 weeks. Night service launched on **28 September 2026**; th
 - [x] Phase 3: Twelve business questions
 - [x] Phase 4: Free-delivery experiment analysis
 - [x] Phase 5: Interactive Streamlit dashboard implementation
-- [ ] Phase 6: Final analytical report and CFO memo
+- [x] Phase 6: Final analytical report and CFO memo
 
-Phase 5 implementation is complete; final browser acceptance testing and repository submission remain to be confirmed.
+All six project phases have been implemented and the final reports are included in the repository. Final browser acceptance testing, clean-environment verification and competition submission remain to be confirmed.
 
 ## Repository structure
 
@@ -59,6 +59,9 @@ zippto-night-owl/
 │   ├── experiment_group_economics.csv
 │   ├── experiment_statistical_test.csv
 │   └── Other audit and analysis outputs
+├── reports/
+│   ├── Zippto_Night_Owl_Final_Report.pdf
+│   └── CFO_Recommendation_Memo.pdf
 ├── app.py
 ├── README.md
 └── requirements.txt
@@ -193,7 +196,7 @@ python -m py_compile app.py
 python -m streamlit run app.py
 ```
 
-Open <http://localhost:8501> in a browser. Use the sidebar to navigate the five pages and refresh data after rerunning upstream scripts. Use a recent Streamlit release that supports `width="stretch"`; if an older installed release rejects that argument, upgrade Streamlit with `python -m pip install --upgrade streamlit`.
+Open <http://localhost:8501> in a browser. Use the sidebar to navigate the five pages and refresh data after rerunning upstream scripts. The dashboard environment uses Streamlit 1.69.0 and Plotly 7.3.0, as pinned in `requirements.txt`.
 
 ## Full reproducibility — regenerate the analysis
 
@@ -250,10 +253,18 @@ python -m streamlit run app.py
 - Additional capacity and expansion costs are not estimated. Results depend on the supplied cost assumptions and observed analysis period.
 - Statistical significance does not establish long-term profitability or guarantee that the results generalize to future periods.
 
-## Remaining deliverables
+## Phase 6 — Final reports
 
-- Final analytical report and CFO-focused recommendation memo (Phase 6).
-- Final dashboard browser acceptance testing and submission review.
+- [Final analytical report (PDF)](reports/Zippto_Night_Owl_Final_Report.pdf) — business questions, methodology, unit economics, experiment results and recommendations.
+- [CFO recommendation memo (PDF)](reports/CFO_Recommendation_Memo.pdf) — executive decision and proposed next steps.
+
+The report uses the canonical Phase 2 unit economics for city/hour-band comparisons. Exact duplicate subtotals differ by processing stage, but the total duplicate surplus of 3,702 rows is consistent.
+
+## Final submission checks
+
+- [ ] Capture and add screenshots of the updated dashboard.
+- [ ] Complete final browser acceptance testing and a clean-environment installation check.
+- [ ] Verify the competition submission requirements and submit the project.
 
 ---
 
