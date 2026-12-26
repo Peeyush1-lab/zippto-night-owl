@@ -182,6 +182,8 @@ Detailed results: [`experiment_group_economics.csv`](outputs/experiment_group_ec
 
 ## Phase 5 — Interactive dashboard
 
+**Hosted dashboard:** [Open Zippto Night Owl](https://zippto-night-owl-p.streamlit.app/). Public-link acceptance testing is pending.
+
 The Streamlit application (`app.py`) presents the validated analytical outputs through seven pages (including Interactive Explorer and Additional Analysis).
 
 | Dashboard page | Features |
@@ -223,6 +225,20 @@ The application uses pandas for aggregate CSV loading, Plotly for interactive ch
 <summary>Free-Delivery Experiment</summary>
 
 ![Free-Delivery Experiment](screenshots/05_free_delivery_experiment.png)
+
+</details>
+
+<details>
+<summary>Interactive Explorer</summary>
+
+![Interactive Explorer](screenshots/06_interactive_explorer.png)
+
+</details>
+
+<details>
+<summary>Additional Analysis</summary>
+
+![Additional Analysis](screenshots/07_additional_analysis.png)
 
 </details>
 
