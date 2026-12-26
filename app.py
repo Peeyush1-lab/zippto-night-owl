@@ -119,7 +119,7 @@ def integer(value):
 
 
 def p_text(value):
-    return "—" if pd.isna(value) else f"{value:.3e}"
+    return "—" if pd.isna(value) else ("underflow" if value == 0 else f"{value:.3e}")
 
 
 def normalized_periods(df):

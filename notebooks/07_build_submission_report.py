@@ -38,7 +38,7 @@ def page(v):
     if story: story.append(PageBreak())
     p(v,'title')
 def fmt(v,n=2): return 'N/A' if pd.isna(v) else f'{v:,.{n}f}'
-def pv(v): return 'N/A' if pd.isna(v) else f'{v:.3g}'
+def pv(v): return 'N/A' if pd.isna(v) else ('underflow' if v == 0 else f'{v:.3g}')
 def money(v,n=2): return 'INR '+fmt(v,n)
 def pc(v): return fmt(v)+'%'
 def table(headers,rows,widths,query_col=None):
@@ -117,7 +117,7 @@ def main():
     p('The sample-ratio check tests the expected 50:50 allocation; pre-period standardized differences and p-values are balance diagnostics, not proof of valid randomization.','small')
     h('Treatment effects (free delivery minus control)')
     table(['Outcome / unit','Control','Treatment','Difference','95% CI','p-value'],[[r.outcome+' ('+r.unit+')',fmt(r.control,4),fmt(r.free_delivery,4),fmt(r.difference_t_minus_c,4),f'{fmt(r.ci_95_lower,4)} to {fmt(r.ci_95_upper,4)}',pv(r.p_value_two_sided)] for r in effects.itertuples(index=False)],[.32,.125,.125,.12,.20,.11])
-    p('Conversion is the percentage of assigned users with one or more eligible night orders; frequency is orders per assigned user. User means use Welch intervals and tests. Conditional frequency, AOV and margin/order are ratios of totals with customer-cluster delta-method standard errors. This avoids treating multiple orders from one randomized user as independent. Conditional frequency, AOV and margin/order reflect the observed purchasing mix, not an unconditional user-level causal effect. All intervals are nominal 95%; multiple endpoints are exploratory.','small')
+    p('Conversion is the percentage of assigned users with one or more eligible night orders; frequency is orders per assigned user. User means use Welch intervals and tests. Conditional frequency, AOV and margin/order are ratios of totals with customer-cluster delta-method standard errors. This avoids treating multiple orders from one randomized user as independent. Conditional frequency, AOV and margin/order reflect the observed purchasing mix, not an unconditional user-level causal effect. All intervals are nominal 95%; multiple endpoints are exploratory. Underflow indicates a p-value too small for numerical representation, not exactly zero.','small')
 
     page('Weekly experiment and additional analysis')
     h('7. Weekly frequency and novelty')
