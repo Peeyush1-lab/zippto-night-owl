@@ -1,0 +1,9 @@
+issue,before_count,after_count,fix
+Order rows,340249,336547,One canonical event per order ID; prefer app source after checking IST timestamps.
+Duplicate surplus,3702,0,"Removed duplicate surplus, not the number of all rows in duplicate groups."
+Noncanonical city labels,102359,0,"Trim, case-fold, map aliases; after count uses deduplicated events."
+UTC timestamps needing conversion,102224,0,"Normalize to IST; midnight selection uses IST, not UTC."
+Test orders,917,0,900 after deduplication; excluded from final delivered population.
+Refund events,10128,10005,Retain separate signed refund events; zero in delivered order denominator.
+Cancelled events,8793,8691,Exclude cancellations from delivered denominator.
+Delivered rows,317851,316981,After deduplication before test filter -> clean delivered orders.

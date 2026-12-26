@@ -1,0 +1,2 @@
+outcome,unit,control_n,treatment_n,control,free_delivery,difference_t_minus_c,ci_95_lower,ci_95_upper,p_value_two_sided,relative_lift_percent,method,complete_weeks,interpretation
+Change in weekly order frequency: weeks 2+ average minus week 1,orders/user/week,20902,21098,0.0021665732602485018,-0.01721219343742806,-0.01937876669767656,-0.025634390251677713,-0.013123143143675407,1.2759749970022177e-09,,Welch difference in assigned-customer means,8,"Negative treatment-minus-control change suggests attenuation; exploratory, not proof of novelty."

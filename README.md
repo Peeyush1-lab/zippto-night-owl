@@ -36,7 +36,7 @@ The dataset covers 16 weeks. Night service launched on **28 September 2026**; th
 - [x] Phase 5: Interactive Streamlit dashboard implementation
 - [x] Phase 6: Final analytical report and CFO memo
 
-All six project phases have been implemented, and the final reports are included in the repository. All five dashboard pages were confirmed to load from a fresh clone with a new Python environment on Windows, using the committed aggregate outputs. Competition submission remains pending.
+All six project phases have been implemented, and the final reports are included in the repository. The original five dashboard pages were confirmed to load from a fresh clone with a new Python environment on Windows. The extended competition dashboard is subject to final public-link testing.
 
 ## Repository structure
 
@@ -46,7 +46,11 @@ zippto-night-owl/
 │   ├── 01_data_audit.py
 │   ├── 02_unit_economics.py
 │   ├── 03_business_questions.py
-│   └── 04_experiment_analysis.py
+│   ├── 04_experiment_analysis.py
+│   ├── 05_extended_experiment.py
+│   ├── 06_competition_analysis.py
+│   ├── 07_build_submission_report.py
+│   └── 08_validate_dashboard.py
 ├── outputs/
 │   ├── business_questions_answers.csv
 │   ├── day_night_unit_economics.csv
@@ -178,7 +182,7 @@ Detailed results: [`experiment_group_economics.csv`](outputs/experiment_group_ec
 
 ## Phase 5 — Interactive dashboard
 
-The Streamlit application (`app.py`) presents the validated analytical outputs through five pages.
+The Streamlit application (`app.py`) presents the validated analytical outputs through seven pages (including Interactive Explorer and Additional Analysis).
 
 | Dashboard page | Features |
 |---|---|
@@ -222,7 +226,7 @@ The application uses pandas for aggregate CSV loading, Plotly for interactive ch
 
 </details>
 
-These full-page screenshots show the default view of each dashboard page. Run the application to explore additional tabs, expanded methodology and interactive filters.
+These screenshots document the dashboard; the latest interactive pages can be explored in the running application. Run the application to explore additional tabs, expanded methodology and interactive filters.
 
 ### Quick start — dashboard only
 
@@ -236,7 +240,7 @@ python -m py_compile app.py
 python -m streamlit run app.py
 ```
 
-Open <http://localhost:8501> in a browser. Use the sidebar to navigate the five pages and refresh data after rerunning upstream scripts. The dashboard environment uses Streamlit 1.69.0 and Plotly 7.3.0, as pinned in `requirements.txt`.
+Open <http://localhost:8501> in a browser. Use the sidebar to navigate the seven pages and refresh data after rerunning upstream scripts. The dashboard environment uses Streamlit 1.69.0 and Plotly 7.3.0, as pinned in `requirements.txt`. ReportLab generates the PDF locally.
 
 ## Full reproducibility — regenerate the analysis
 
@@ -276,6 +280,9 @@ python notebooks/01_data_audit.py
 python notebooks/02_unit_economics.py
 python notebooks/03_business_questions.py
 python notebooks/04_experiment_analysis.py
+python notebooks/05_extended_experiment.py
+python notebooks/06_competition_analysis.py
+python notebooks/07_build_submission_report.py
 ```
 
 The scripts generate analytical and validation outputs in `outputs/`. Then launch the dashboard:
@@ -300,11 +307,51 @@ python -m streamlit run app.py
 
 The report uses the canonical Phase 2 unit economics for city/hour-band comparisons. Exact duplicate subtotals differ by processing stage, but the total duplicate surplus of 3,702 rows is consistent.
 
+<!-- COMPETITION UPGRADE START -->
+## Competition requirements extension (M1-M7)
+
+The final submission report includes the one-page CFO memo as its last page. It also documents AI assistance and a real incorrect suggestion, data quality before/after counts, and the 12 executable query expressions.
+
+| Requirement | Implementation |
+|---|---|
+| M1 | [Data quality before/after](outputs/data_quality_before_after.csv) |
+| M2 | [Canonical city/hour unit economics](outputs/unit_economics_by_city_hour.csv) |
+| M3 | [All 12 answers with executable pandas queries](outputs/business_question_queries.csv) |
+| M4 | [Extended effects](outputs/experiment_extended_effects.csv), [randomization checks](outputs/experiment_randomization_checks.csv), [weekly effects](outputs/experiment_weekly_effects.csv), [novelty test](outputs/experiment_novelty_test.csv) |
+| M5 | Interactive Explorer with city, hour band, week and experiment group filters and drill-down |
+| M6 | [Combined report and one-page CFO memo](reports/Zippto_Night_Owl_Final_Report.pdf) |
+| M7 | AI assistance, validation and correction section in the combined report |
+
+### Additional analysis
+
+- [Daytime behavior of night users](outputs/bonus_daytime_behavior.csv): descriptive comparison, not a causal estimate.
+- [Four-week night demand forecast](outputs/bonus_night_forecast.csv) and [baseline backtest](outputs/bonus_forecast_backtest.csv): short-history forecast, selected by rolling one-week MAE.
+
+### Interactive Explorer
+
+The public dashboard reads `outputs/dashboard_filter_cube.csv`, which contains exact aggregate slices for each combination of single-select filters and All. The six metrics are orders, delivered GMV, AOV, contribution per order, night repeat rate and on-time delivery. Repeat-rate denominators are recalculated from distinct customers in each slice. No customer IDs are published. Group-level allocated margin is descriptive; experiment variable contribution excludes shared fixed store costs. Day-only repeat-rate slices are undefined.
+
+### Run the extension locally
+
+After running notebooks 01-04 on the source dataset:
+
+```powershell
+python -m pip install -r requirements.txt
+python notebooks/05_extended_experiment.py
+python notebooks/06_competition_analysis.py
+python notebooks/07_build_submission_report.py
+python notebooks/08_validate_dashboard.py
+python -m streamlit run app.py
+```
+
+The public dashboard requires only the committed aggregates. Keep `data/raw/`, `data/processed/`, `outputs/experiment_customer_outcomes.csv`, local backups and virtual environments private. The PDF is regenerated from local validated aggregate results. The final public deployment and incognito acceptance checks are separate from local smoke tests.
+<!-- COMPETITION UPGRADE END -->
+
 ## Final submission checks
 
 - [x] Capture and add dashboard previews to the repository.
-- [x] Verify full-page screenshot coverage.
-- [x] Complete dashboard browser testing and a clean-environment installation check (Windows, Python 3.14.4; all five pages loaded from a fresh clone).
+- [ ] Verify full-page screenshot coverage for the extended dashboard.
+- [ ] Complete browser testing and a clean-environment installation check of the extended dashboard (the previous five-page version passed on Windows).
 - Full raw-data pipeline reproduction from the fresh clone was not tested; it requires the separately supplied dataset.
 - [ ] Verify the competition submission requirements and submit the project.
 

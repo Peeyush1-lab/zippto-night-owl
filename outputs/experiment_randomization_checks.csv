@@ -1,0 +1,5 @@
+check,control,free_delivery,p_value_two_sided,statistic,standardized_difference,note
+Sample ratio mismatch (expected 50:50),20902.0,21098.0,0.33887923920748797,0.9146666666666666,,Chi-square goodness of fit; allocation count alone cannot prove randomization.
+Pre-treatment orders/user,3.4141230504257964,3.40757417764717,0.8256813902954211,,-0.002149467801319628,Common pre-treatment window: before 2026-09-28T00:00:00+05:30; zero-order users included.
+Pre-treatment GMV/user,1972.910631996938,1961.7794449710875,0.5337231001392787,,-0.006073728251828266,Common pre-treatment window: before 2026-09-28T00:00:00+05:30; zero-order users included.
+Pre-treatment active users (%),85.76691225720027,86.81865579675798,0.0017278624949529356,,0.030583586724232264,Common pre-treatment window: before 2026-09-28T00:00:00+05:30; zero-order users included.

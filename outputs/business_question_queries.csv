@@ -1,0 +1,13 @@
+question,business_question,answer,unit,query,source
+Q1,"Clean delivered orders, all 16 weeks","316,981",orders,full.order_id.nunique(),Phase 1 cleaned full orders
+Q2,"Net GMV by city since launch, ranked","Bengaluru: 32,123,771.74; Mumbai: 29,164,027.49; Gurugram: 17,017,372.66; Hyderabad: 16,815,852.52",INR,"city.assign(net_gmv=city.delivered_gmv+city.refund_gmv).sort_values(""net_gmv"",ascending=False).set_index(""city"").net_gmv",Phase 3 linked refund aggregates
+Q3,Night share of delivered orders,16.89,%,100*d.night.mean(),Canonical Phase 2 post-launch delivered orders
+Q4,Average order value by period,Day: 575.30; Night: 475.08,INR/order,"d.groupby(""period"").gmv.mean()",Canonical Phase 2 post-launch delivered orders
+Q5,On-time delivery by period,Day: 66.58; Night: 80.31,%,"100*d.groupby(""period"").on_time.mean()",Canonical Phase 2 post-launch delivered orders
+Q6,Contribution margin per order by period,Day: 97.17; Night: -21.52,INR/order,"d.groupby(""period"").contribution.mean()",Canonical Phase 2 post-launch delivered orders
+Q7,Lowest city contribution per night order,Hyderabad: -52.14,INR/order,"night.groupby(""city"").contribution.mean().nsmallest(1)",Canonical Phase 2 post-launch delivered orders
+Q8,Night repeat rate,85.72,%,"100*night.groupby(""customer_id"").order_id.size().ge(2).mean()",Canonical Phase 2 post-launch delivered orders
+Q9,Refund GMV rate by original order period,Day: 1.81; Night: 2.72,%,"100*refunds.set_index(""period"").refunded_gmv.abs()/refunds.set_index(""period"").delivered_gmv",Phase 3 linked refund aggregates
+Q10,Duplicate surplus rows removed,"3,702",rows,raw.order_id.duplicated().sum(),Raw orders
+Q11,Raw UTC timestamp rows,"102,224",rows,"raw.created_at.astype(str).str.strip().str.contains(r""(?:Z|\+00:00)$"",regex=True).sum()",Raw orders
+Q12,Night orders per assigned user and relative lift,Control 0.6501; free delivery 0.7467; lift 14.85%,orders/user; lift %,"ratio = groups.set_index(""experiment_group"").delivered_night_orders/groups.set_index(""experiment_group"").assigned_users; lift = 100*(ratio[""free_delivery""]/ratio[""control""]-1)",Phase 4 assignment outcomes

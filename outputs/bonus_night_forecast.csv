@@ -1,0 +1,13 @@
+week_start,type,night_orders,method
+2026-09-28,Observed,3946.0,Actual
+2026-10-05,Observed,3766.0,Actual
+2026-10-12,Observed,3791.0,Actual
+2026-10-19,Observed,3560.0,Actual
+2026-10-26,Observed,3538.0,Actual
+2026-11-02,Observed,3637.0,Actual
+2026-11-09,Observed,3567.0,Actual
+2026-11-16,Observed,3538.0,Actual
+2026-11-23,Forecast,3538.0,last_week
+2026-11-30,Forecast,3538.0,last_week
+2026-12-07,Forecast,3538.0,last_week
+2026-12-14,Forecast,3538.0,last_week

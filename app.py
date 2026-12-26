@@ -209,13 +209,123 @@ def band_key(value):
     return key if key in HOUR_LABELS else None
 
 
+
+def extra_csv(filename):
+    path = OUTPUTS / filename
+    if not path.is_file():
+        st.error(f"Missing aggregate: {filename}. Run the competition upgrade pipeline.")
+        st.stop()
+    return load_csv(filename, path.stat().st_mtime_ns)
+
+
+def show_extended_experiment():
+    st.markdown("#### Extended experiment readout")
+    st.caption("Customer-level inference; differences are free delivery minus control. Ratios of totals use customer-cluster uncertainty. Nominal 95% intervals; multiple endpoints are exploratory.")
+    e = extra_csv("experiment_extended_effects.csv")
+    cols = ["outcome", "unit", "control", "free_delivery", "difference_t_minus_c", "ci_95_lower", "ci_95_upper", "p_value_two_sided"]
+    e = e[cols].copy()
+    e["p_value_two_sided"] = e.p_value_two_sided.map(p_text)
+    show_table(e, {"outcome":"Outcome", "unit":"Unit", "control":"Control", "free_delivery":"Free delivery", "difference_t_minus_c":"Difference", "ci_95_lower":"95% CI low", "ci_95_upper":"95% CI high", "p_value_two_sided":"p-value"}, {col:"{:,.4f}" for col in cols[2:-1]})
+    st.markdown("#### Randomization and pre-treatment balance")
+    b = extra_csv("experiment_randomization_checks.csv")
+    b["p_value_two_sided"] = b.p_value_two_sided.map(p_text)
+    show_table(b, {"check":"Check", "control":"Control", "free_delivery":"Free delivery", "p_value_two_sided":"p-value", "standardized_difference":"Standardized difference", "note":"Notes"}, {"control":"{:,.4f}", "free_delivery":"{:,.4f}", "standardized_difference":"{:.4f}"})
+    st.caption("Allocation-ratio and pre-period checks are diagnostics, not proof of random assignment.")
+    st.markdown("#### Weekly effects and novelty")
+    w = extra_csv("experiment_weekly_effects.csv")
+    if not w.empty:
+        choice = st.selectbox("Weekly outcome", w.outcome.unique())
+        sub = w.loc[w.outcome.eq(choice)].sort_values("week").copy()
+        fig = go.Figure()
+        for name, col in [("Control", "control"), ("Free delivery", "free_delivery")]:
+            fig.add_trace(go.Scatter(x=sub.week_start_ist, y=sub[col], name=name, mode="lines+markers"))
+        fig.update_layout(title=choice, xaxis_title="Week starting (IST)", yaxis_title=str(sub.unit.iloc[0]))
+        render_chart(fig)
+        fig = go.Figure(go.Scatter(x=sub.week_start_ist, y=sub.difference_t_minus_c, mode="lines+markers", error_y=dict(type="data", symmetric=False, array=sub.ci_95_upper-sub.difference_t_minus_c, arrayminus=sub.difference_t_minus_c-sub.ci_95_lower)))
+        fig.add_hline(y=0,line_dash="dash")
+        fig.update_layout(title="Weekly treatment effect (95% CI)",xaxis_title="Week starting (IST)",yaxis_title=str(sub.unit.iloc[0]))
+        render_chart(fig)
+        sub["p_value_two_sided"] = sub.p_value_two_sided.map(p_text)
+        show_table(sub[["week","week_start_ist","control","free_delivery","difference_t_minus_c","ci_95_lower","ci_95_upper","p_value_two_sided"]], formats={c:"{:.4f}" for c in ["control","free_delivery","difference_t_minus_c","ci_95_lower","ci_95_upper"]})
+    n = extra_csv("experiment_novelty_test.csv")
+    if "p_value_two_sided" in n:
+        n["p_value_two_sided"] = n.p_value_two_sided.map(p_text)
+    show_table(n[[c for c in ["outcome","complete_weeks","difference_t_minus_c","ci_95_lower","ci_95_upper","p_value_two_sided","interpretation"] if c in n]], formats={c:"{:.4f}" for c in ["difference_t_minus_c","ci_95_lower","ci_95_upper"]})
+    st.caption("Complete weeks and a fixed eligible cohort. Attenuation is consistent with novelty but may also reflect changing demand, operations or seasonality.")
+
+
+def show_explorer():
+    st.subheader("Interactive Explorer")
+    st.caption("Post-launch delivered orders | exact single-select filters and drill-down | currency INR")
+    cube = extra_csv("dashboard_filter_cube.csv")
+    dims = ["city", "hour_band", "week", "experiment_group"]
+    display = {"city":"City", "hour_band":"Hour band (IST)", "week":"Week since launch", "experiment_group":"Experiment group"}
+    def format_option(dim, value):
+        if value == "All": return "All"
+        if dim == "hour_band": return HOUR_LABELS.get(value, value)
+        if dim == "experiment_group": return GROUP_LABELS.get(value, str(value).replace("_"," ").title())
+        if dim == "week":
+            start = pd.Timestamp("2026-09-28") + pd.Timedelta(weeks=int(value[1:])-1)
+            return f"{value} ({start:%d %b}–{start+pd.Timedelta(days=6):%d %b})"
+        return value
+    columns = st.columns(4)
+    selections = {}
+    for slot, dim in zip(columns, dims):
+        options = ["All"] + sorted(cube.loc[cube[dim].ne("All"),dim].unique().tolist())
+        if dim == "hour_band": options = ["All"]+list(HOUR_LABELS)
+        with slot:
+            selections[dim] = st.selectbox(display[dim], options, format_func=lambda v,d=dim:format_option(d,v), key="explorer_"+dim)
+    mask = pd.Series(True,index=cube.index)
+    for dim,val in selections.items(): mask &= cube[dim].eq(val)
+    current = cube.loc[mask]
+    if current.empty:
+        st.info("No delivered orders in this combination. Rates and averages are undefined, not zero.")
+        st.stop()
+    row = current.iloc[0]
+    metrics = [("Orders",integer(row.orders)),("GMV",money(row.gmv,0)),("AOV",money(row.aov)),("Margin / order",money(row.margin_per_order)),("Night repeat rate",pct(row.repeat_percent)),("On-time delivery",pct(row.on_time_percent))]
+    for slot,(label,value) in zip(st.columns(6),metrics): slot.metric(label,value)
+    st.caption(f"Night repeat denominator: {integer(row.night_customers)} customers with a night order in this exact slice. Day-only selections have no night repeat rate. Group margin includes allocated shared night-store costs; this is descriptive, not the randomized variable contribution comparison.")
+    st.markdown("#### Drill down")
+    drill = st.selectbox("Break down by",dims,format_func=lambda v:display[v])
+    metric_labels = {"orders":"Orders","gmv":"GMV (INR)","aov":"AOV (INR)","margin_per_order":"Margin / order (INR)","repeat_percent":"Night repeat rate (%)","on_time_percent":"On-time (%)"}
+    metric = st.selectbox("Metric",list(metric_labels),format_func=lambda v:metric_labels[v])
+    mask = pd.Series(True,index=cube.index)
+    for dim,val in selections.items(): mask &= cube[dim].ne("All") if dim==drill else cube[dim].eq(val)
+    detail = cube.loc[mask].copy().sort_values(drill)
+    if selections[drill] != "All": st.caption(f"Comparison across {display[drill].lower()} relaxes that filter only; the other three stay fixed.")
+    if not detail.empty:
+        detail["segment"] = detail[drill].map(lambda v:format_option(drill,v))
+        chart = px.bar(detail,x="segment",y=metric,labels={"segment":display[drill],metric:metric_labels[metric]},text_auto=".2s")
+        chart.update_xaxes(type="category",categoryorder="array",categoryarray=detail.segment.tolist())
+        if metric=="margin_per_order": chart.add_hline(y=0,line_dash="dash")
+        render_chart(chart)
+        show_table(detail[["segment","orders","gmv","aov","margin_per_order","night_customers","repeat_percent","on_time_percent"]], {"segment":display[drill],**metric_labels,"night_customers":"Night customers"}, {"orders":integer,"gmv":money,"aov":money,"margin_per_order":money,"repeat_percent":pct,"on_time_percent":pct,"night_customers":integer})
+        st.download_button("Download drill-down CSV",detail.to_csv(index=False),file_name="zippto_drilldown.csv",mime="text/csv")
+    st.caption("All filter combinations are pre-aggregated from the cleaned orders. Distinct customer counts are recomputed per slice, never summed across segments. Before-assignment and unassigned orders are labeled separately if present.")
+
+
+def show_bonus():
+    st.subheader("Additional analysis")
+    st.markdown("#### Do night users also order more during the day?")
+    b = extra_csv("bonus_daytime_behavior.csv")
+    show_table(b, {"cohort":"Customer cohort","assigned_customers":"Assigned customers","day_orders_per_customer":"Post-launch day orders/user","prelaunch_day_orders_per_customer":"Pre-launch day orders/user","postlaunch_day_active_percent":"Post-launch day-active (%)"}, {"assigned_customers":integer,"day_orders_per_customer":"{:.3f}","prelaunch_day_orders_per_customer":"{:.3f}","postlaunch_day_active_percent":pct})
+    st.caption("Descriptive comparison of assigned customers by observed night usage. Customers self-select into night usage; the result is not a causal estimate of night delivery's effect on daytime demand.")
+    st.markdown("#### Four-week night demand forecast")
+    f = extra_csv("bonus_night_forecast.csv")
+    fig = px.line(f,x="week_start",y="night_orders",color="type",markers=True,labels={"week_start":"Week start (IST)","night_orders":"Night orders","type":"Series"})
+    render_chart(fig)
+    show_table(f.loc[f.type.eq("Forecast")],formats={"night_orders":"{:,.0f}"})
+    show_table(extra_csv("bonus_forecast_backtest.csv"),formats={"rolling_one_week_mae":"{:,.1f}"})
+    st.caption("The lower rolling one-week MAE baseline is selected and held constant over the next four weeks. Short history, no seasonal or promotion controls; no calibrated four-week prediction interval.")
+
+
 # Sidebar is available even if loading a required file fails.
 st.sidebar.title("🌙 Zippto Night Owl")
 st.sidebar.caption("Late-night delivery | 16-week dataset")
 page = st.sidebar.radio("Dashboard", ["Executive Overview", "Day vs Night", "City Performance",
-                                      "Customer Behaviour", "Free-Delivery Experiment"])
+                                      "Customer Behaviour", "Free-Delivery Experiment", "Interactive Explorer", "Additional Analysis"])
 st.sidebar.divider()
-st.sidebar.caption("Data: validated Phase 2–4 aggregate CSV outputs")
+st.sidebar.caption("Data: validated aggregate CSV outputs")
 st.sidebar.caption("Currency: INR (₹) | Night: 00:00–03:59 IST")
 if st.sidebar.button("Refresh dashboard data", width="stretch"):
     st.cache_data.clear()
@@ -310,7 +420,7 @@ if page == "Executive Overview":
         "Q5": f"Day: {pct(day_ontime)}; Night: {pct(night_ontime)}",
         "Q9": f"Day: {pct(day_refund)}; Night: {pct(night_refund)}",
         "Q12": (f"Control: {ctrl['night_orders_per_assigned_user']:.4f}; "
-                f"Free delivery: {treat['night_orders_per_assigned_user']:.4f}"),
+                f"Free delivery: {treat['night_orders_per_assigned_user']:.4f}; lift: {ot['relative_lift_percent']:.2f}%"),
     }
     qids = concise["question"].astype(str).str.strip().str.upper()
     for qid, answer in resolved.items():
@@ -324,6 +434,17 @@ if page == "Executive Overview":
             st.write(f"Answer: {resolved.get(qid, row['answer'])}")
             st.write(str(row["methodology"]))
             st.divider()
+
+    st.markdown("#### Answers with executable pandas queries")
+    query_table = extra_csv("business_question_queries.csv")
+    show_table(query_table[["question","answer","unit","query","source"]],height=460)
+    st.download_button("Download all answers and queries",query_table.to_csv(index=False),file_name="business_question_queries.csv",mime="text/csv")
+    with st.expander("Read all queries in full"):
+        for q in query_table.itertuples(index=False):
+            st.markdown(f"**{q.question}: {q.business_question}**")
+            st.write(q.answer + " " + q.unit)
+            st.code(q.query, language="python")
+            st.caption(q.source)
 
 elif page == "Day vs Night":
     st.subheader("Day vs Night Performance")
@@ -485,6 +606,14 @@ elif page == "Free-Delivery Experiment":
                     "Test targeted incentives or minimum-basket thresholds with contribution per assigned user as a primary economic guardrail.")
     st.caption("Variable contribution excludes shared fixed night-store costs. Assignment dates have no time component and were interpreted as midnight IST. Statistical significance does not by itself establish long-run profitability.")
 
+    show_extended_experiment()
+
+elif page == "Interactive Explorer":
+    show_explorer()
+
+elif page == "Additional Analysis":
+    show_bonus()
+
 st.divider()
-st.caption("Zippto Night Owl | Analytical dashboard built from validated Phase 2–4 aggregate outputs. "
+st.caption("Zippto Night Owl | Analytical dashboard built from validated aggregate outputs. "
            "Refresh after rerunning upstream analysis scripts.")
