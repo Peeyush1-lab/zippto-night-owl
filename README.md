@@ -1,4 +1,4 @@
-# Zippto Night Owl — Data Analyst Build
+# Zippto Night Owl — Late-Night Delivery Analytics
 
 A reproducible data analytics project investigating late-night grocery delivery performance, unit economics and the impact of a randomized free-delivery experiment.
 
@@ -29,14 +29,7 @@ The dataset covers 16 weeks. Night service launched on **28 September 2026**; th
 
 ## Project status
 
-- [x] Phase 1: Data inventory and initial quality audit
-- [x] Phase 2: Canonical cleaning pipeline and unit economics
-- [x] Phase 3: Twelve business questions
-- [x] Phase 4: Free-delivery experiment analysis
-- [x] Phase 5: Interactive Streamlit dashboard implementation
-- [x] Phase 6: Final analytical report and CFO memo
-
-All six project phases have been implemented, and the final reports are included in the repository. The original five dashboard pages were confirmed to load from a fresh clone with a new Python environment on Windows. The extended competition dashboard is subject to final public-link testing.
+Completed and submitted for the AccioJob India AI Open, Data Analyst (Gen AI) — Build track. The project covers all seven mandatory requirement areas, all 12 business questions, a seven-page public dashboard, a combined analytical report with a one-page CFO memo, and two bonus analyses.
 
 ## Repository structure
 
@@ -62,7 +55,16 @@ zippto-night-owl/
 │   ├── unit_economics_by_city_hour.csv
 │   ├── experiment_group_economics.csv
 │   ├── experiment_statistical_test.csv
-│   └── Other audit and analysis outputs
+│   ├── business_question_queries.csv
+│   ├── data_quality_before_after.csv
+│   ├── dashboard_filter_cube.csv
+│   ├── experiment_extended_effects.csv
+│   ├── experiment_randomization_checks.csv
+│   ├── experiment_weekly_effects.csv
+│   ├── experiment_novelty_test.csv
+│   ├── bonus_daytime_behavior.csv
+│   ├── bonus_night_forecast.csv
+│   └── Other audit, analysis and forecast validation outputs
 ├── reports/
 │   ├── Zippto_Night_Owl_Final_Report.pdf
 │   └── CFO_Recommendation_Memo.pdf
@@ -71,7 +73,10 @@ zippto-night-owl/
 │   ├── 02_day_vs_night.png
 │   ├── 03_city_performance.png
 │   ├── 04_customer_behaviour.png
-│   └── 05_free_delivery_experiment.png
+│   ├── 05_free_delivery_experiment.png
+│   ├── 06_interactive_explorer.png
+│   └── 07_additional_analysis.png
+├── .gitattributes
 ├── app.py
 ├── README.md
 └── requirements.txt
@@ -112,7 +117,7 @@ Night delivery has stronger on-time performance but lower average order value, a
 
 ## Phase 3 — Twelve business questions
 
-The complete question-level answers and methodology are in [`outputs/business_questions_answers.csv`](outputs/business_questions_answers.csv), with supporting aggregate tables.
+The complete answer table with executable pandas expressions is in [`outputs/business_question_queries.csv`](outputs/business_question_queries.csv). The original answers and methodology are in [`outputs/business_questions_answers.csv`](outputs/business_questions_answers.csv).
 
 | Question | Finding |
 |---|---|
@@ -127,7 +132,7 @@ The complete question-level answers and methodology are in [`outputs/business_qu
 | Q9. Refund GMV rate | Day 1.81%; night 2.72% |
 | Q10. Duplicate rows removed | 3,702 |
 | Q11. Explicit UTC timestamps | 102,224 raw rows |
-| Q12. Free-delivery experiment | 0.7467 versus 0.6501 night orders per assigned customer |
+| Q12. Free-delivery experiment | 0.7467 treatment versus 0.6501 control night orders per assigned customer; +14.85% lift |
 
 ### City-level results since launch
 
@@ -153,8 +158,8 @@ Evaluate whether free delivery increases night-order demand and whether the addi
 - Total assigned customers: 42,000 (20,902 control; 21,098 free delivery).
 - Analysis unit: assigned customer, including customers with zero eligible night orders.
 - Eligible orders: delivered night orders from launch onward, at or after each customer's assignment timestamp.
-- Outcomes: delivered night orders and night variable contribution per assigned customer.
-- Statistical method: two-sided Welch's two-sample t-tests with 95% confidence intervals.
+- Outcomes: night conversion, order frequency, AOV, and variable contribution per assigned customer and per order.
+- Statistical methods: two-sided Welch tests for customer-level mean differences; customer-cluster delta-method inference for ratios of totals, with nominal 95% confidence intervals. Randomization checks and weekly treatment effects are also included.
 
 ### Group outcomes
 
@@ -178,11 +183,18 @@ Both results are statistically significant at the 5% level. Free delivery increa
 
 **Decision:** Do not implement blanket free delivery. Test targeted promotions and minimum basket thresholds against a control group, measuring incremental contribution per assigned customer alongside order demand and service quality.
 
-Detailed results: [`experiment_group_economics.csv`](outputs/experiment_group_economics.csv) and [`experiment_statistical_test.csv`](outputs/experiment_statistical_test.csv).
+### Extended experiment findings
+
+- Conversion increased by 0.35 percentage points (p = 0.377); AOV increased by ₹0.99 (p = 0.708). Neither difference was statistically significant at 5%.
+- Variable contribution per night order fell by ₹24.73 (95% CI: −₹25.87 to −₹23.59).
+- The 50:50 sample-ratio check found no statistically significant mismatch (p = 0.339), although pre-treatment customer activity showed a small statistically significant imbalance.
+- Weekly order lift declined from 36.57% in week 1 to approximately zero in week 8. This supports attenuation of the promotion effect, but does not establish novelty as its sole cause.
+
+Detailed results: [group economics](outputs/experiment_group_economics.csv), [original statistical tests](outputs/experiment_statistical_test.csv) and [extended effects](outputs/experiment_extended_effects.csv).
 
 ## Phase 5 — Interactive dashboard
 
-**Hosted dashboard:** [Open Zippto Night Owl](https://zippto-night-owl-p.streamlit.app/). Public-link acceptance testing is pending.
+**Live dashboard:** [Open Zippto Night Owl](https://zippto-night-owl-p.streamlit.app/).
 
 The Streamlit application (`app.py`) presents the validated analytical outputs through seven pages (including Interactive Explorer and Additional Analysis).
 
@@ -192,7 +204,9 @@ The Streamlit application (`app.py`) presents the validated analytical outputs t
 | Day vs Night | AOV and contribution comparisons, signed KPI deltas, on-time and refund rates, unit economics table |
 | City Performance | Ranked net GMV, night contribution per order, chronological hour bands, city filter and detailed tables |
 | Customer Behaviour | Repeat customer split, repeat rate, refund comparison and formatted refund table |
-| Free-Delivery Experiment | Control and treatment KPIs, separate outcome charts, group economics, confidence intervals, p-values and interpretation |
+| Free-Delivery Experiment | Control and treatment KPIs, group economics, confidence intervals, randomization diagnostics and weekly effects |
+| Interactive Explorer | City, hour band, week and experiment group filters; six KPIs, drill-down and CSV export |
+| Additional Analysis | Daytime purchasing behaviour of night users, four-week night demand forecast and model backtest |
 
 The application uses pandas for aggregate CSV loading, Plotly for interactive charts and Streamlit for the interface. It validates required files and columns and provides a data-refresh control. The dashboard does not reprocess raw orders or customer-level experiment records.
 
@@ -242,7 +256,7 @@ The application uses pandas for aggregate CSV loading, Plotly for interactive ch
 
 </details>
 
-These screenshots document the dashboard; the latest interactive pages can be explored in the running application. Run the application to explore additional tabs, expanded methodology and interactive filters.
+These full-page screenshots show the default view of each of the seven dashboard pages. Open the live dashboard to explore filters, drill-downs, additional tabs and expanded methodology.
 
 ### Quick start — dashboard only
 
@@ -299,9 +313,10 @@ python notebooks/04_experiment_analysis.py
 python notebooks/05_extended_experiment.py
 python notebooks/06_competition_analysis.py
 python notebooks/07_build_submission_report.py
+python notebooks/08_validate_dashboard.py
 ```
 
-The scripts generate analytical and validation outputs in `outputs/`. Then launch the dashboard:
+The scripts generate aggregate analytical outputs and the PDF reports, then run the dashboard smoke tests. Launch the dashboard:
 
 ```powershell
 python -m streamlit run app.py
@@ -315,6 +330,8 @@ python -m streamlit run app.py
 - Experiment variable contribution excludes shared fixed night-store costs; Phase 2 contribution includes allocated store costs. These measures should not be compared as if they were identical.
 - Additional capacity and expansion costs are not estimated. Results depend on the supplied cost assumptions and observed analysis period.
 - Statistical significance does not establish long-term profitability or guarantee that the results generalize to future periods.
+- Extended experiment intervals are nominal and multiple outcomes are exploratory. Per-order ratios are conditional on observed purchases; numerical underflow in very small p-values is not a literal probability of zero.
+- The demand forecast uses a short historical window and a rolling one-week backtest; it has no calibrated four-week prediction interval.
 
 ## Phase 6 — Final reports
 
@@ -324,7 +341,7 @@ python -m streamlit run app.py
 The report uses the canonical Phase 2 unit economics for city/hour-band comparisons. Exact duplicate subtotals differ by processing stage, but the total duplicate surplus of 3,702 rows is consistent.
 
 <!-- COMPETITION UPGRADE START -->
-## Competition requirements extension (M1-M7)
+## Competition requirement coverage (M1–M7)
 
 The final submission report includes the one-page CFO memo as its last page. It also documents AI assistance and a real incorrect suggestion, data quality before/after counts, and the 12 executable query expressions.
 
@@ -340,36 +357,22 @@ The final submission report includes the one-page CFO memo as its last page. It 
 
 ### Additional analysis
 
-- [Daytime behavior of night users](outputs/bonus_daytime_behavior.csv): descriptive comparison, not a causal estimate.
-- [Four-week night demand forecast](outputs/bonus_night_forecast.csv) and [baseline backtest](outputs/bonus_forecast_backtest.csv): short-history forecast, selected by rolling one-week MAE.
+- [Daytime behaviour of night users](outputs/bonus_daytime_behavior.csv): 3.439 versus 3.437 day orders per assigned customer among night users and non-night users, respectively. The difference is negligible and descriptive, not causal.
+- [Four-week night demand forecast](outputs/bonus_night_forecast.csv) and [baseline backtest](outputs/bonus_forecast_backtest.csv): the last-week baseline was selected with a rolling one-week MAE of 55 orders, versus 89.125 for the trailing four-week mean.
 
 ### Interactive Explorer
 
 The public dashboard reads `outputs/dashboard_filter_cube.csv`, which contains exact aggregate slices for each combination of single-select filters and All. The six metrics are orders, delivered GMV, AOV, contribution per order, night repeat rate and on-time delivery. Repeat-rate denominators are recalculated from distinct customers in each slice. No customer IDs are published. Group-level allocated margin is descriptive; experiment variable contribution excludes shared fixed store costs. Day-only repeat-rate slices are undefined.
 
-### Run the extension locally
-
-After running notebooks 01-04 on the source dataset:
-
-```powershell
-python -m pip install -r requirements.txt
-python notebooks/05_extended_experiment.py
-python notebooks/06_competition_analysis.py
-python notebooks/07_build_submission_report.py
-python notebooks/08_validate_dashboard.py
-python -m streamlit run app.py
-```
-
-The public dashboard requires only the committed aggregates. Keep `data/raw/`, `data/processed/`, `outputs/experiment_customer_outcomes.csv`, local backups and virtual environments private. The PDF is regenerated from local validated aggregate results. The final public deployment and incognito acceptance checks are separate from local smoke tests.
+The public dashboard requires only the committed aggregates. The raw and processed datasets, customer-level experiment outputs, local backups and virtual environments are kept private. See the full reproducibility instructions above to regenerate the analysis and reports.
 <!-- COMPETITION UPGRADE END -->
 
-## Final submission checks
+## Validation and reproducibility
 
-- [x] Capture and add dashboard previews to the repository.
-- [ ] Verify full-page screenshot coverage for the extended dashboard.
-- [ ] Complete browser testing and a clean-environment installation check of the extended dashboard (the previous five-page version passed on Windows).
-- Full raw-data pipeline reproduction from the fresh clone was not tested; it requires the separately supplied dataset.
-- [ ] Verify the competition submission requirements and submit the project.
+- The original five-page dashboard was tested from a fresh GitHub clone in a new Windows Python 3.14.4 environment.
+- The final seven-page version passed local automated smoke tests, including all four Explorer filters and a simultaneous-filter reconciliation of 608 orders.
+- Full-page screenshots of the final dashboard are included. Public browser and incognito checks were completed by the project author.
+- A separate clean-environment installation test of the extended seven-page version was not recorded. Full raw-data pipeline reproduction from a fresh clone was not tested; it requires the separately supplied competition dataset.
 
 ---
 
