@@ -62,6 +62,12 @@ zippto-night-owl/
 ├── reports/
 │   ├── Zippto_Night_Owl_Final_Report.pdf
 │   └── CFO_Recommendation_Memo.pdf
+├── screenshots/
+│   ├── 01_executive_overview.png
+│   ├── 02_day_vs_night.png
+│   ├── 03_city_performance.png
+│   ├── 04_customer_behaviour.png
+│   └── 05_free_delivery_experiment.png
 ├── app.py
 ├── README.md
 └── requirements.txt
@@ -184,6 +190,40 @@ The Streamlit application (`app.py`) presents the validated analytical outputs t
 
 The application uses pandas for aggregate CSV loading, Plotly for interactive charts and Streamlit for the interface. It validates required files and columns and provides a data-refresh control. The dashboard does not reprocess raw orders or customer-level experiment records.
 
+### Dashboard previews
+
+![Executive Overview](screenshots/01_executive_overview.png)
+
+<details>
+<summary>Day vs Night</summary>
+
+![Day vs Night](screenshots/02_day_vs_night.png)
+
+</details>
+
+<details>
+<summary>City Performance</summary>
+
+![City Performance](screenshots/03_city_performance.png)
+
+</details>
+
+<details>
+<summary>Customer Behaviour</summary>
+
+![Customer Behaviour](screenshots/04_customer_behaviour.png)
+
+</details>
+
+<details>
+<summary>Free-Delivery Experiment</summary>
+
+![Free-Delivery Experiment](screenshots/05_free_delivery_experiment.png)
+
+</details>
+
+These screenshots show the dashboard's visible sections. Run the application to explore the complete tables, charts and interactive controls.
+
 ### Quick start — dashboard only
 
 If the aggregate CSV files are already present in `outputs/`, the raw dataset is not needed. From the repository root, install dependencies and launch:
@@ -262,7 +302,8 @@ The report uses the canonical Phase 2 unit economics for city/hour-band comparis
 
 ## Final submission checks
 
-- [ ] Capture and add screenshots of the updated dashboard.
+- [x] Capture and add dashboard previews to the repository.
+- [ ] Verify full-page screenshot coverage and recapture if needed.
 - [ ] Complete final browser acceptance testing and a clean-environment installation check.
 - [ ] Verify the competition submission requirements and submit the project.
 
