@@ -222,7 +222,7 @@ The application uses pandas for aggregate CSV loading, Plotly for interactive ch
 
 </details>
 
-These screenshots show the dashboard's visible sections. Run the application to explore the complete tables, charts and interactive controls.
+These full-page screenshots show the default view of each dashboard page. Run the application to explore additional tabs, expanded methodology and interactive filters.
 
 ### Quick start — dashboard only
 
@@ -303,7 +303,7 @@ The report uses the canonical Phase 2 unit economics for city/hour-band comparis
 ## Final submission checks
 
 - [x] Capture and add dashboard previews to the repository.
-- [ ] Verify full-page screenshot coverage and recapture if needed.
+- [x] Verify full-page screenshot coverage.
 - [ ] Complete final browser acceptance testing and a clean-environment installation check.
 - [ ] Verify the competition submission requirements and submit the project.
 
